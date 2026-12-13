@@ -10,7 +10,7 @@ import { CloseX, IconButton } from "./ui.tsx";
 /** `pick`: an element picked in the preview (picker.ts); the image is its screenshot. */
 type Item = { key: string; name: string; size: number; preview?: string; upload?: Upload; error?: string; pick?: Picked; pickOnly?: boolean };
 
-const kb = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
+const kb = (n: number) => (Math.round(n / 1024) < 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
 
 /** What the composer does when images come and go: put "[image #n]" into its text, take it out again (imagerefs.ts). */
 /** `onDrop`: files were dropped on the zone; called before they are added, so the composer can take the focus first

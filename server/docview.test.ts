@@ -188,6 +188,7 @@ test('docx: a viewer page that lays the document out in the page, from the libra
 test('the bar names the kind and size of the file', async () => {
   assert.equal(metaLine('a.pdf', 3277), 'PDF · 3.2 KB');
   assert.equal(metaLine('b.xlsx', 900), 'XLSX · 900 B');
+  assert.equal(metaLine('c.pdf', 1048550), 'PDF · 1.0 MB');
   assert.equal(metaLine('c.pptx', 5 * 1024 * 1024), 'PPTX · 5.0 MB');
   assert.ok(pdfPage('a.pdf', '/L/', '', 3277).includes('<span class="meta" id="meta"> · PDF · 3.2 KB</span>'));
   assert.ok((await documentPage('csv', 'l.csv', Buffer.from('a,b\n1,2\n'), '')).includes(' · CSV · 8 B</span>'));

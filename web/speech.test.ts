@@ -50,6 +50,8 @@ test("formatSize, downloadPercent", () => {
   assert.equal(formatSize(731e6), "731 MB");
   assert.equal(formatSize(2.43e9), "2.4 GB");
   assert.equal(formatSize(10), "1 MB");
+  assert.equal(formatSize(999.4e6), "999 MB");
+  assert.equal(formatSize(999.6e6), "1.0 GB");
   assert.equal(downloadPercent(50, 100), 50);
   assert.equal(downloadPercent(100, 100), 99);
 });

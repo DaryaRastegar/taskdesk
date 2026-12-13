@@ -47,7 +47,7 @@ export function sortModels(models: readonly SpeechModelRow[], sort: ModelSort, l
 
 /** "731 MB", "2.4 GB". */
 export function formatSize(bytes: number): string {
-  if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(1)} GB`;
+  if (Math.round(bytes / 1e6) >= 1000) return `${(bytes / 1e9).toFixed(1)} GB`;
   return `${Math.max(1, Math.round(bytes / 1e6))} MB`;
 }
 

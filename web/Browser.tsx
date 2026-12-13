@@ -1284,7 +1284,7 @@ type Pin = { id: number; task: string; url: string; selector: string; note: stri
 type Download = { id: string; name: string; url: string; task?: string; at: number; state: 'progress' | 'done' | 'canceled'; received: number; total: number; path?: string };
 const pct = (d: Download) => (d.total > 0 ? `${Math.round((d.received / d.total) * 100)} %` : bytes(d.received));
 function bytes(n: number): string {
-  return n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
+  return n < 1024 ? `${n} B` : Math.round(n / 1024) < 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
 }
 /** A file from the server browser, saved on this device. */
 function saveFile(name: string, data: string) {

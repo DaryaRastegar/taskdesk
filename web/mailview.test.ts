@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { firstName, linkify, matchLabels, proxyCss, parseAddrs, recipientsLine, replyRecipients, styledHtml, trimText } from "./mailview.ts";
+import { fileSize, firstName, linkify, matchLabels, proxyCss, parseAddrs, recipientsLine, replyRecipients, styledHtml, trimText } from "./mailview.ts";
 
 test("parseAddrs keeps quoted commas and bare addresses", () => {
   assert.deepEqual(parseAddrs('"Stecher, Stefanie - LBV" <s@example.com>, jakob@example.com'), [
@@ -71,4 +71,11 @@ test("proxyCss: remote url()s through Taskdesk, unknown ones emptied; matchLabel
   assert.deepEqual(matchLabels(all, "offen kun").map((l) => l.id), ["Label_1"]);
   assert.deepEqual(matchLabels(all, "").length, 2);
   assert.deepEqual(matchLabels([{ id: "a", name: "Contracts" }, { id: "b", name: "Travel" }], "tra").map((l) => l.id), ["b", "a"]);
+});
+
+test("fileSize: an attachment just under 1 MB is 1.0 MB, not 1024 KB", () => {
+  assert.equal(fileSize(0), "");
+  assert.equal(fileSize(500), "500 B");
+  assert.equal(fileSize(1023 * 1024), "1023 KB");
+  assert.equal(fileSize(1048064), "1.0 MB");
 });
