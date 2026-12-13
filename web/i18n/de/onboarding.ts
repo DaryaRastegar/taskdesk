@@ -976,7 +976,7 @@ export const DE_ONBOARDING: Record<string, string> = {
   "That is the whole job: every task gets an answer, goes to Later or to the Archive. The agents work on in the background and come back when they need you.": "Das ist die ganze Arbeit: Jede Aufgabe bekommt eine Antwort, kommt auf Später oder ins Archiv. Die Agenten arbeiten im Hintergrund weiter und melden sich, wenn sie dich brauchen.",
   "{jk} move through the list, {palette} finds every command, {help} lists all keys.": "{jk} bewegen dich durch die Liste, {palette} findet jeden Befehl, {help} listet alle Tasten auf.",
   "Type the price, e.g. $29": "Tippe den Preis, z. B. 29 $",
-  "Type a time: tom, eve, week": "Tippe eine Zeit: tom, eve, week",
+  "Type a time: tom, eve, week": "Tippe eine Zeit: morgen, abend, woche",
   "No time like that. Try “tom”.": "Diese Zeit gibt es nicht. Versuch „morgen“.",
   "Use the key, not the mouse: {keys}": "Nimm die Taste, nicht die Maus: {keys}",
   "type “tom”, then": "„morgen“ tippen, dann",
