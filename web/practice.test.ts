@@ -92,6 +92,8 @@ test('in German the remind rows are found by the words shown, and English still 
     const { why } = sayFor(press(press(press(start(), k('e')), k('1')), k('h')));
     for (const hint of [t(why), t('No time like that. Try “tom”.'), t('type “tom”, then')])
       for (const ex of hint.match(/„[^“]+“/g) ?? []) assert.ok(remindRows(ex.slice(1, -1)).length > 0, `${hint}: ${ex}`);
+    // The field's placeholder too: "Tippe eine Zeit: morgen, abend, woche".
+    for (const ex of t('Type a time: tom, eve, week').split(': ')[1].split(', ')) assert.ok(remindRows(ex).length > 0, ex);
   } finally {
     setLang('en');
   }
