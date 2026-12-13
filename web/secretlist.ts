@@ -1,6 +1,7 @@
 // Settings › Keys' list (Secrets.tsx), pure: which part a secret is in, the order, the filter. Tests: secretlist.test.ts.
 import type { SecretRow, SecretUse } from "./api.ts";
 import { CATALOG } from "./connectorCatalog.ts";
+import { fold } from "./find.ts";
 
 /** Which part of the list a secret is in. */
 export function partOf(r: Pick<SecretRow, "missing" | "check" | "serverCannot" | "conflict" | "usedBy">): "needs" | "used" | "agents" {
@@ -14,9 +15,9 @@ export function sortSecrets<T extends Pick<SecretRow, "missing" | "check" | "ser
 }
 /** The filter: name, title, service and what uses it. */
 export function matches(r: Pick<SecretRow, "name" | "title" | "service" | "usedBy">, q: string): boolean {
-  const s = q.trim().toLowerCase();
+   const s = fold(q.trim());
   if (!s) return true;
-  return [r.name, r.title, r.service, ...r.usedBy.map((u) => u.label)].some((x) => x.toLowerCase().includes(s));
+  return [r.name, r.title, r.service, ...r.usedBy.map((u) => u.label)].some((x) => fold(x).includes(s));
 }
 /** What a "Used by" entry says, in the person's language; connectors by their catalog title (HubSpot, not hubspot). */
 export function usedLabel(u: Pick<SecretUse, "kind" | "label" | "id">, tr: (k: string, v?: Record<string, string | number>) => string): string {

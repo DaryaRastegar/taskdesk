@@ -27,3 +27,9 @@ test("the filter: name, title, service and what uses it", () => {
   assert.ok(matches(r, "CONNECTOR"));
   assert.ok(!matches(r, "linear"));
 });
+
+test("the filter: a Turkish İ in a key's title is found by typing i", () => {
+  const r = row("IYZICO_KEY", { title: "İyzico API key" });
+  assert.ok(matches(r, "iyzico api"));
+  assert.ok(matches(r, "İYZİCO"));
+});
